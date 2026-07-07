@@ -1,0 +1,211 @@
+/* ============================================================
+   NOTE DETAIL — raw transcript, replay, scripts
+   ============================================================ */
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.note__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--c-text-dim);
+  width: fit-content;
+}
+
+.note__back:hover {
+  color: var(--c-text);
+}
+
+.note__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-2);
+}
+
+.note__missing {
+  color: var(--c-text-dim);
+}
+
+/* ---- Audio player ------------------------------------------ */
+.pxaudio {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+}
+
+.pxaudio__toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--c-action);
+  flex-shrink: 0;
+}
+
+.pxaudio__toggle:hover {
+  color: var(--c-text);
+}
+
+.pxaudio__bar {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+  cursor: pointer;
+  padding: var(--sp-1) 0;
+}
+
+.pxaudio__cell {
+  flex: 1;
+  height: 10px;
+  background: var(--c-maze-dim);
+}
+
+.pxaudio__cell.is-lit {
+  background: var(--c-action);
+}
+
+.pxaudio__time {
+  flex-shrink: 0;
+}
+
+/* ---- Sections ---------------------------------------------- */
+.note__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.note__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-2);
+}
+
+.note__section-title {
+  font-family: var(--font-px);
+  font-size: var(--fs-px-s);
+  text-transform: uppercase;
+  color: var(--c-text-dim);
+  font-weight: 400;
+}
+
+.note__section-title-thai {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-s);
+}
+
+.note__section-actions {
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.note__raw {
+  width: 100%;
+  min-height: 8rem;
+  field-sizing: content;
+  resize: vertical;
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-thai);
+  color: var(--c-text);
+}
+
+.note__raw:focus {
+  border-color: var(--c-maze);
+  outline: none;
+}
+
+/* ---- Make script -------------------------------------------- */
+.note__make {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.note__make-btn {
+  min-width: 16rem;
+}
+
+.note__hint {
+  font-size: var(--fs-body-s);
+  color: var(--c-text-dim);
+}
+
+.note__hint a {
+  color: var(--c-action);
+  text-decoration: underline;
+}
+
+.note__error {
+  font-size: var(--fs-body-s);
+  color: var(--c-danger);
+  text-align: center;
+  max-width: 32rem;
+}
+
+/* ---- Script panels ------------------------------------------ */
+.note__scripts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-2);
+}
+
+@media (min-width: 46rem) {
+  .note__scripts {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.script-panel {
+  padding: var(--sp-2) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.script-panel--th {
+  border-color: var(--c-th);
+}
+
+.script-panel--en {
+  border-color: var(--c-en);
+}
+
+.script-panel__title {
+  font-family: var(--font-px);
+  font-size: var(--fs-px-s);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.script-panel__title--th {
+  color: var(--c-th);
+}
+
+.script-panel__title--en {
+  color: var(--c-en);
+}
+
+.script-panel__body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-thai);
+  white-space: pre-wrap;
+}
+
+/* ---- Danger ------------------------------------------------- */
+.note__danger {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--sp-3);
+  border-top: var(--px) solid var(--c-maze-dim);
+}

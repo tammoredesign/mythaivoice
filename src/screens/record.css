@@ -1,0 +1,230 @@
+/* ============================================================
+   RECORD — attract screen, live recording, saving
+   ============================================================ */
+
+.rec {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  text-align: center;
+}
+
+/* ---- Idle (attract) ---------------------------------------- */
+.rec__eyebrow {
+  color: var(--c-text-dim);
+}
+
+.rec-btn {
+  --px-notch: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  width: 11rem;
+  height: 11rem;
+  margin-top: var(--sp-2);
+  font-family: var(--font-px);
+  font-size: var(--fs-px-l);
+  text-transform: uppercase;
+  background: var(--c-action);
+  color: var(--c-action-ink);
+  border: 6px solid var(--c-bg-sunken);
+  box-shadow:
+    0 8px 0 0 #8a6f00,
+    0 8px 0 var(--px) var(--c-bg-sunken);
+  clip-path: polygon(
+    0 var(--px-notch),
+    var(--px-notch) var(--px-notch),
+    var(--px-notch) 0,
+    calc(100% - var(--px-notch)) 0,
+    calc(100% - var(--px-notch)) var(--px-notch),
+    100% var(--px-notch),
+    100% calc(100% - var(--px-notch)),
+    calc(100% - var(--px-notch)) calc(100% - var(--px-notch)),
+    calc(100% - var(--px-notch)) 100%,
+    var(--px-notch) 100%,
+    var(--px-notch) calc(100% - var(--px-notch)),
+    0 calc(100% - var(--px-notch))
+  );
+  transition: translate var(--t-fast), box-shadow var(--t-fast), filter var(--t-fast);
+}
+
+.rec-btn:hover {
+  filter: brightness(1.08);
+}
+
+.rec-btn:active {
+  translate: 0 8px;
+  box-shadow:
+    0 0 0 0 #8a6f00,
+    0 0 0 var(--px) var(--c-bg-sunken);
+}
+
+.rec__prompt {
+  font-family: var(--font-px);
+  font-size: var(--fs-px-s);
+  color: var(--c-text);
+  text-transform: uppercase;
+  animation: var(--blink);
+}
+
+.rec__thai {
+  font-size: var(--fs-body);
+  color: var(--c-text-dim);
+}
+
+.rec__error {
+  max-width: 30rem;
+  color: var(--c-danger);
+  font-size: var(--fs-body-s);
+}
+
+.rec__hiscore {
+  margin-top: var(--sp-4);
+}
+
+/* ---- Live -------------------------------------------------- */
+.rec--live {
+  padding-top: var(--sp-3);
+}
+
+.rec__status {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.rec__dot {
+  width: 12px;
+  height: 12px;
+  background: var(--c-danger);
+  animation: var(--blink);
+}
+
+.rec__status-label {
+  font-family: var(--font-px);
+  font-size: var(--fs-px-m);
+  color: var(--c-danger);
+  text-transform: uppercase;
+}
+
+.rec__timer {
+  font-family: var(--font-px);
+  font-size: var(--fs-px-l);
+  color: var(--c-text);
+}
+
+.rec__words {
+  color: var(--c-text-dim);
+}
+
+.level-meter {
+  width: min(26rem, 82vw);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.rec-live {
+  width: 100%;
+  min-height: 7rem;
+  max-height: 38vh;
+  overflow-y: auto;
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-thai);
+}
+
+.rec-live__final {
+  color: var(--c-text);
+}
+
+.rec-live__interim {
+  color: var(--c-text-dim);
+}
+
+.rec-live__waiting {
+  color: var(--c-text-dim);
+}
+
+.rec__note {
+  color: var(--c-text-dim);
+}
+
+.rec-stop {
+  font-size: var(--fs-px-l);
+  padding: var(--sp-2) var(--sp-4);
+}
+
+/* ---- Finishing --------------------------------------------- */
+.rec--finishing {
+  justify-content: center;
+  min-height: 50vh;
+}
+
+.rec__finish-msg {
+  font-family: var(--font-px);
+  font-size: var(--fs-px-m);
+  text-transform: uppercase;
+  animation: var(--blink);
+}
+
+/* ---- Chomper (pac + pellets) -------------------------------- */
+.chomp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-action);
+}
+
+.chomp--inline {
+  margin-left: var(--sp-1);
+  vertical-align: middle;
+}
+
+.chomp__pac {
+  position: relative;
+  order: 0;
+  display: inline-block;
+}
+
+.chomp__frame--open {
+  position: absolute;
+  inset: 0;
+  animation: mtv-blink 0.36s steps(1, end) infinite;
+}
+
+.chomp__pellet {
+  order: 1;
+  width: 6px;
+  height: 6px;
+  background: var(--c-text);
+}
+
+.chomp__pellet:nth-of-type(1) {
+  animation: chomp-eat 1.08s steps(1, end) infinite;
+}
+
+.chomp__pellet:nth-of-type(2) {
+  animation: chomp-eat 1.08s steps(1, end) 0.36s infinite;
+}
+
+.chomp__pellet:nth-of-type(3) {
+  animation: chomp-eat 1.08s steps(1, end) 0.72s infinite;
+}
+
+@keyframes chomp-eat {
+  0% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

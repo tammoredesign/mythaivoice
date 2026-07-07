@@ -1,0 +1,172 @@
+/* ============================================================
+   OPTIONS — keys, engine dip-switches, memory bank
+   ============================================================ */
+
+.opts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.opts__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.opts__title {
+  font-family: var(--font-px);
+  font-size: var(--fs-px-l);
+  text-transform: uppercase;
+}
+
+.opts__saved {
+  color: var(--c-action);
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+
+.opts__saved.is-on {
+  opacity: 1;
+}
+
+.opts__group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+}
+
+.opts__group-title {
+  font-family: var(--font-px);
+  font-size: var(--fs-px-s);
+  text-transform: uppercase;
+  color: var(--c-action);
+  font-weight: 400;
+}
+
+.opts__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  width: 100%;
+}
+
+.opts__key-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-1);
+}
+
+.opts__input,
+.opts__select {
+  width: 100%;
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--c-bg-sunken);
+  color: var(--c-text);
+  border: var(--px) solid var(--c-maze-dim);
+  font-size: var(--fs-body-s);
+}
+
+.opts__input:focus,
+.opts__select:focus,
+.opts__prompt:focus {
+  border-color: var(--c-maze);
+  outline: none;
+}
+
+.opts__select {
+  appearance: none;
+  font-family: var(--font-px);
+  font-size: var(--fs-px-xs);
+  padding: var(--sp-2);
+  cursor: pointer;
+}
+
+.opts__prompt {
+  width: 100%;
+  min-height: 10rem;
+  field-sizing: content;
+  resize: vertical;
+  padding: var(--sp-2);
+  background: var(--c-bg-sunken);
+  color: var(--c-text);
+  border: var(--px) solid var(--c-maze-dim);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-ui);
+}
+
+.opts__hint {
+  font-size: var(--fs-body-s);
+  color: var(--c-text-dim);
+}
+
+/* ---- Dip switches ------------------------------------------ */
+.opts__switch-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-1);
+  width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .opts__switch-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.opts__switch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-05);
+  padding: var(--sp-2);
+  text-align: left;
+  background: var(--c-bg-sunken);
+  border: var(--px) solid var(--c-maze-dim);
+  transition: border-color var(--t-fast);
+}
+
+.opts__switch:hover:not(:disabled) {
+  border-color: var(--c-maze);
+}
+
+.opts__switch.is-on {
+  border-color: var(--c-action);
+}
+
+.opts__switch.is-on .opts__switch-name::before {
+  content: '▶ ';
+  color: var(--c-action);
+}
+
+.opts__switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.opts__switch-name {
+  font-family: var(--font-px);
+  font-size: var(--fs-px-xs);
+  text-transform: uppercase;
+  color: var(--c-text);
+}
+
+.opts__switch-desc {
+  font-size: var(--fs-body-s);
+  color: var(--c-text-dim);
+}
+
+/* ---- Memory bank ------------------------------------------- */
+.opts__stat {
+  font-size: var(--fs-body-s);
+}
+
+.opts__stat--dim {
+  color: var(--c-text-dim);
+}
+
+.opts__credit {
+  text-align: center;
+  padding: var(--sp-2) 0 var(--sp-4);
+}

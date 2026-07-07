@@ -1,0 +1,74 @@
+/* ============================================================
+   MYTHAIVOICE — DESIGN TOKENS (draft skin: "Maze")
+   ------------------------------------------------------------
+   This file IS the design system. Every color, size, and motion
+   decision in the app reads from here. Restyle the entire app
+   by editing this file only.
+   ============================================================ */
+
+:root {
+  /* ---- COLOR ------------------------------------------------
+     Pac-Man maze palette, used functionally:
+     yellow = the one action color · pink = Thai · cyan = English */
+  --c-bg: #0a0a1f;            /* cabinet black (page) */
+  --c-bg-raised: #10102b;     /* panel background */
+  --c-bg-sunken: #06061a;     /* wells, inputs, transcript beds */
+  --c-maze: #2121de;          /* structural borders (the maze) */
+  --c-maze-dim: #191975;      /* quiet borders, dividers */
+  --c-text: #ffe9c4;          /* pellet cream — primary text */
+  --c-text-dim: #8f8ab8;      /* secondary text, labels */
+  --c-action: #ffd800;        /* pac yellow — primary actions only */
+  --c-action-ink: #1a1400;    /* text on yellow */
+  --c-th: #ffb8de;            /* pinky — everything Thai */
+  --c-en: #00e5e5;            /* inky — everything English */
+  --c-danger: #ff2d2d;        /* blinky — stop, delete, errors */
+  --c-focus: #ffffff;         /* focus-visible ring */
+
+  /* ---- TYPE -------------------------------------------------
+     px  = Press Start 2P: UI chrome, labels, scores (Latin only)
+     body= Chakra Petch: Thai + Latin content (loopless, squarish) */
+  --font-px: 'Press Start 2P', 'Courier New', monospace;
+  --font-body: 'Chakra Petch', 'Noto Sans Thai', sans-serif;
+
+  --fs-px-xs: 0.5rem;    /* 8px  — fine print, eyebrows */
+  --fs-px-s: 0.625rem;   /* 10px — nav labels, meta */
+  --fs-px-m: 0.75rem;    /* 12px — buttons, section titles */
+  --fs-px-l: 1rem;       /* 16px — screen titles */
+  --fs-px-xl: 1.375rem;  /* 22px — the marquee logo */
+
+  --fs-body-s: 0.9375rem; /* 15px — card previews */
+  --fs-body: 1.125rem;    /* 18px — transcripts, scripts */
+  --fs-body-l: 1.375rem;  /* 22px — live transcript while recording */
+
+  --lh-thai: 1.8;         /* Thai stacked vowels need air */
+  --lh-ui: 1.6;
+
+  /* ---- SPACE (8px grid) ------------------------------------ */
+  --sp-05: 0.25rem;
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2rem;
+  --sp-6: 3rem;
+  --sp-8: 4rem;
+
+  /* ---- PIXEL GEOMETRY --------------------------------------
+     --px is the "pixel" unit every chunky detail is built from. */
+  --px: 3px;              /* border thickness / pixel step */
+  --px-notch: 3px;        /* corner notch = border, so edges stay closed */
+  --btn-drop: 4px;        /* arcade button travel on press */
+
+  /* ---- LAYOUT ---------------------------------------------- */
+  --shell-max: 44rem;     /* 704px content column */
+  --deck-h: 4.5rem;       /* bottom control deck height */
+
+  /* ---- MOTION -----------------------------------------------
+     Functional = instant. Decorative = steppy, arcade frames. */
+  --t-fast: 80ms steps(2, end);
+  --t-frame: 240ms;               /* one "sprite frame" */
+  --blink: mtv-blink 1.1s steps(1, end) infinite;
+
+  /* ---- FX --------------------------------------------------- */
+  --scanline-opacity: 0.07;
+  --vignette-opacity: 0.5;
+}
