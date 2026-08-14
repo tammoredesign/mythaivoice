@@ -13,10 +13,23 @@ function pickMimeType(): string {
   return '';
 }
 
-export async function createRecorder(): Promise<Recorder> {
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio: { echoCancellation: true, noiseSuppression: true },
-  });
+async function openMicStream(deviceId?: string): Promise<MediaStream> {
+  const base: MediaTrackConstraints = { echoCancellation: true, noiseSuppression: true };
+  try {
+    return await navigator.mediaDevices.getUserMedia({
+      audio: deviceId ? { ...base, deviceId: { exact: deviceId } } : base,
+    });
+  } catch (err) {
+    // Saved device unplugged/gone — fall back to the system default mic.
+    if (deviceId && err instanceof OverconstrainedError) {
+      return navigator.mediaDevices.getUserMedia({ audio: base });
+    }
+    throw err;
+  }
+}
+
+export async function createRecorder(deviceId?: string): Promise<Recorder> {
+  const stream = await openMicStream(deviceId);
 
   const ctx = new AudioContext();
   const source = ctx.createMediaStreamSource(stream);

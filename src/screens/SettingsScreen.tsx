@@ -135,6 +135,10 @@ export function SettingsScreen() {
           }}
           placeholder="sk-…"
         />
+        <MicField
+          value={settings.micDeviceId}
+          onChange={(v) => update({ micDeviceId: v })}
+        />
       </div>
 
       <div className="opts__group px-panel">
@@ -197,6 +201,65 @@ function KeyField({
         </button>
       </span>
       <span className="opts__hint">{hint}</span>
+    </label>
+  );
+}
+
+function MicField({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const [mics, setMics] = useState<MediaDeviceInfo[]>([]);
+  const [needsPermission, setNeedsPermission] = useState(false);
+
+  const refresh = async () => {
+    const all = await navigator.mediaDevices.enumerateDevices();
+    const inputs = all.filter((d) => d.kind === 'audioinput');
+    setMics(inputs);
+    setNeedsPermission(inputs.length > 0 && inputs.every((d) => !d.label));
+  };
+
+  useEffect(() => {
+    void refresh();
+    navigator.mediaDevices.addEventListener('devicechange', refresh);
+    return () => navigator.mediaDevices.removeEventListener('devicechange', refresh);
+  }, []);
+
+  const askPermission = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      for (const track of stream.getTracks()) track.stop();
+      await refresh();
+    } catch {
+      // user declined — leave the list as-is
+    }
+  };
+
+  return (
+    <label className="opts__field">
+      <span className="px-label">Microphone</span>
+      {needsPermission ? (
+        <button type="button" className="px-btn px-btn--ghost px-btn--small" onClick={askPermission}>
+          Allow mic access to list devices
+        </button>
+      ) : (
+        <select
+          className="opts__select"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        >
+          <option value="">System default</option>
+          {mics.map((d, i) => (
+            <option key={d.deviceId} value={d.deviceId}>
+              {d.label || `Microphone ${i + 1}`}
+            </option>
+          ))}
+        </select>
+      )}
+      <span className="opts__hint">Used when recording your voice.</span>
     </label>
   );
 }

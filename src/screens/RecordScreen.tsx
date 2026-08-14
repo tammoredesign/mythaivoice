@@ -44,7 +44,7 @@ export function RecordScreen() {
     setLiveNote('');
     let rec: Recorder;
     try {
-      rec = await createRecorder();
+      rec = await createRecorder(loadSettings().micDeviceId || undefined);
     } catch {
       setError('Microphone blocked. Allow mic access for this site, then press again.');
       return;

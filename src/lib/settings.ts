@@ -4,6 +4,8 @@ export interface Settings {
   model: string;
   sttEngine: 'webspeech' | 'whisper';
   cleanupPrompt: string;
+  /** Preferred mic deviceId. Empty string = system default. */
+  micDeviceId: string;
 }
 
 export const DEFAULT_MODEL = 'claude-sonnet-5';
@@ -24,6 +26,7 @@ const DEFAULTS: Settings = {
   model: DEFAULT_MODEL,
   sttEngine: 'webspeech',
   cleanupPrompt: DEFAULT_CLEANUP_PROMPT,
+  micDeviceId: '',
 };
 
 export function loadSettings(): Settings {
